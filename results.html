@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - SocialHub</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/results.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>SocialHub</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="analyzer.html" class="nav-link">Analyzer</a>
+                <a href="recommendations.html" class="nav-link">Recommendations</a>
+                <a href="about.html" class="nav-link">About</a>
+                <div class="user-menu">
+                    <button class="user-avatar" id="userMenuToggle">
+                        <img src="https://via.placeholder.com/40x40" alt="User Avatar" id="userAvatar">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" class="dropdown-item" id="signOutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Sign Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="results-main">
+        <!-- Header Section -->
+        <section class="results-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="header-info">
+                        <h1 class="page-title">Analysis Results</h1>
+                        <p class="page-subtitle">Your privacy analysis is complete</p>
+                        <div class="analysis-meta">
+                            <span class="analysis-date" id="analysisDate">Analyzed on March 15, 2024</span>
+                            <span class="analysis-time" id="analysisTime">Processing time: 2.3s</span>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" id="exportPdfBtn">
+                            <i class="fas fa-file-pdf"></i>
+                            Export PDF
+                        </button>
+                        <button class="btn btn-primary" id="newAnalysisBtn">
+                            <i class="fas fa-plus"></i>
+                            New Analysis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy Score Section -->
+        <section class="score-section">
+            <div class="container">
+                <div class="score-card">
+                    <div class="score-visual">
+                        <div class="score-circle">
+                            <svg class="score-svg" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" class="score-bg"></circle>
+                                <circle cx="60" cy="60" r="50" class="score-fill" id="scoreCircle"></circle>
+                            </svg>
+                            <div class="score-content">
+                                <div class="score-number" id="privacyScore">73</div>
+                                <div class="score-label">Privacy Score</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="score-details">
+                        <h2 class="score-title">Your Privacy Score</h2>
+                        <p class="score-description" id="scoreDescription">
+                            Your content has moderate privacy risks. Several sensitive information pieces were detected that could be used to compromise your privacy.
+                        </p>
+                        <div class="score-breakdown">
+                            <div class="breakdown-item">
+                                <div class="breakdown-label">Content Safety</div>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill" style="width: 75%"></div>
+                                </div>
+                                <div class="breakdown-value">75%</div>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="breakdown-label">Information Exposure</div>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill" style="width: 60%"></div>
+                                </div>
+                                <div class="breakdown-value">60%</div>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="breakdown-label">Risk Mitigation</div>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill" style="width: 85%"></div>
+                                </div>
+                                <div class="breakdown-value">85%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detected Risks Section -->
+        <section class="risks-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Detected Privacy Risks</h2>
+                    <div class="risk-summary">
+                        <span class="risk-count high" id="highRiskCount">3 High</span>
+                        <span class="risk-count medium" id="mediumRiskCount">2 Medium</span>
+                        <span class="risk-count low" id="lowRiskCount">1 Low</span>
+                    </div>
+                </div>
+
+                <div class="risks-list" id="risksList">
+                    <!-- High Risk Items -->
+                    <div class="risk-item high-risk">
+                        <div class="risk-header">
+                            <div class="risk-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="risk-info">
+                                <h4 class="risk-title">Email Address Exposed</h4>
+                                <div class="risk-meta">
+                                    <span class="risk-level high">High Risk</span>
+                                    <span class="risk-instances">3 instances found</span>
+                                </div>
+                            </div>
+                            <button class="risk-toggle" data-target="email-details">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="risk-details" id="email-details">
+                            <div class="risk-description">
+                                Your email address was found in multiple locations, making you vulnerable to spam and phishing attacks.
+                            </div>
+                            <div class="risk-instances-list">
+                                <div class="instance-item">
+                                    <div class="instance-text">
+                                        "Contact me at <span class="highlight">john.doe@email.com</span> for business inquiries"
+                                    </div>
+                                    <div class="instance-location">Found in: Profile Bio</div>
+                                </div>
+                                <div class="instance-item">
+                                    <div class="instance-text">
+                                        "Email me at <span class="highlight">john.doe@email.com</span> if you're interested"
+                                    </div>
+                                    <div class="instance-location">Found in: Post #2</div>
+                                </div>
+                            </div>
+                            <div class="risk-actions">
+                                <button class="btn btn-sm btn-primary">Fix This Issue</button>
+                                <button class="btn btn-sm btn-outline">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="risk-item high-risk">
+                        <div class="risk-header">
+                            <div class="risk-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="risk-info">
+                                <h4 class="risk-title">Phone Number Detected</h4>
+                                <div class="risk-meta">
+                                    <span class="risk-level high">High Risk</span>
+                                    <span class="risk-instances">1 instance found</span>
+                                </div>
+                            </div>
+                            <button class="risk-toggle" data-target="phone-details">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="risk-details" id="phone-details">
+                            <div class="risk-description">
+                                A phone number was detected in your content, which could lead to unwanted calls and privacy breaches.
+                            </div>
+                            <div class="risk-instances-list">
+                                <div class="instance-item">
+                                    <div class="instance-text">
+                                        "Call me at <span class="highlight">(555) 123-4567</span>"
+                                    </div>
+                                    <div class="instance-location">Found in: Post #1</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medium Risk Items -->
+                    <div class="risk-item medium-risk">
+                        <div class="risk-header">
+                            <div class="risk-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="risk-info">
+                                <h4 class="risk-title">Location Information</h4>
+                                <div class="risk-meta">
+                                    <span class="risk-level medium">Medium Risk</span>
+                                    <span class="risk-instances">2 instances found</span>
+                                </div>
+                            </div>
+                            <button class="risk-toggle" data-target="location-details">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="risk-details" id="location-details">
+                            <div class="risk-description">
+                                Specific location information was found that could reveal your daily patterns and whereabouts.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Low Risk Items -->
+                    <div class="risk-item low-risk">
+                        <div class="risk-header">
+                            <div class="risk-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="risk-info">
+                                <h4 class="risk-title">Date Information</h4>
+                                <div class="risk-meta">
+                                    <span class="risk-level low">Low Risk</span>
+                                    <span class="risk-instances">1 instance found</span>
+                                </div>
+                            </div>
+                            <button class="risk-toggle" data-target="date-details">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="risk-details" id="date-details">
+                            <div class="risk-description">
+                                Date information was detected that could be used for identity verification or social engineering.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualizations Section -->
+        <section class="charts-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Risk Analysis</h2>
+                </div>
+                
+                <div class="charts-grid">
+                    <!-- Risk Distribution Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Risk Distribution</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="riskDistributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Risk Categories Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Risk Categories</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="riskCategoriesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Analysis Section -->
+        <section class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Analyzed Content</h2>
+                    <div class="content-stats">
+                        <span class="stat">
+                            <i class="fas fa-file-text"></i>
+                            <span id="contentLength">1,247 characters</span>
+                        </span>
+                        <span class="stat">
+                            <i class="fas fa-search"></i>
+                            <span id="patternsFound">8 patterns detected</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="content-preview">
+                    <div class="content-header">
+                        <h4>Original Content with Highlights</h4>
+                        <button class="btn btn-sm btn-outline" id="toggleHighlights">
+                            <i class="fas fa-eye"></i>
+                            Toggle Highlights
+                        </button>
+                    </div>
+                    <div class="content-text" id="highlightedContent">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendations Preview -->
+        <section class="recommendations-preview">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Quick Recommendations</h2>
+                    <a href="recommendations.html" class="view-all-link">View All Recommendations</a>
+                </div>
+
+                <div class="recommendations-grid">
+                    <div class="recommendation-card">
+                        <div class="recommendation-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4 class="recommendation-title">Remove Email from Bio</h4>
+                        <p class="recommendation-description">
+                            Consider removing your email address from your public bio to reduce spam.
+                        </p>
+                        <div class="recommendation-impact">
+                            <span class="impact-label">Impact:</span>
+                            <span class="impact-value high">+15 points</span>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-card">
+                        <div class="recommendation-icon">
+                            <i class="fas fa-user-lock"></i>
+                        </div>
+                        <h4 class="recommendation-title">Make Profile Private</h4>
+                        <p class="recommendation-description">
+                            Set your profile to private to control who can see your information.
+                        </p>
+                        <div class="recommendation-impact">
+                            <span class="impact-label">Impact:</span>
+                            <span class="impact-value medium">+8 points</span>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-card">
+                        <div class="recommendation-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4 class="recommendation-title">Disable Location Tags</h4>
+                        <p class="recommendation-description">
+                            Turn off automatic location tagging to protect your whereabouts.
+                        </p>
+                        <div class="recommendation-impact">
+                            <span class="impact-label">Impact:</span>
+                            <span class="impact-value medium">+6 points</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading results...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/results.js"></script>
+</body>
+</html>

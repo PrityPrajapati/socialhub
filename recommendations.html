@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Recommendations - SocialHub</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/recommendations.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>SocialHub</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="analyzer.html" class="nav-link">Analyzer</a>
+                <a href="recommendations.html" class="nav-link active">Recommendations</a>
+                <a href="about.html" class="nav-link">About</a>
+                <div class="user-menu">
+                    <button class="user-avatar" id="userMenuToggle">
+                        <img src="https://via.placeholder.com/40x40" alt="User Avatar" id="userAvatar">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" class="dropdown-item" id="signOutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Sign Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="recommendations-main">
+        <!-- Header Section -->
+        <section class="recommendations-header">
+            <div class="container">
+                <div class="header-content">
+                    <h1 class="page-title">Privacy Recommendations</h1>
+                    <p class="page-subtitle">Personalized suggestions to improve your social media privacy</p>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalRecommendations">12</div>
+                        <div class="stat-label">Total Recommendations</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="potentialImprovement">+27</div>
+                        <div class="stat-label">Potential Score Increase</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="completedActions">3</div>
+                        <div class="stat-label">Actions Completed</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Priority Recommendations -->
+        <section class="priority-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Priority Actions
+                    </h2>
+                    <p class="section-description">Address these high-impact recommendations first</p>
+                </div>
+
+                <div class="priority-recommendations">
+                    <div class="recommendation-card priority">
+                        <div class="card-header">
+                            <div class="recommendation-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="recommendation-info">
+                                <h3 class="recommendation-title">Remove Email from Public Bio</h3>
+                                <div class="recommendation-meta">
+                                    <span class="impact-badge high">High Impact</span>
+                                    <span class="difficulty easy">Easy Fix</span>
+                                    <span class="time-estimate">2 minutes</span>
+                                </div>
+                            </div>
+                            <div class="recommendation-score">
+                                <span class="score-increase">+15</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <p class="recommendation-description">
+                                Your email address is publicly visible in your bio, making you vulnerable to spam and phishing attacks. 
+                                Consider using a contact form or removing it entirely.
+                            </p>
+                            <div class="recommendation-steps">
+                                <h4>How to fix:</h4>
+                                <ol>
+                                    <li>Go to your profile settings</li>
+                                    <li>Edit your bio section</li>
+                                    <li>Remove or replace email with "DM for contact"</li>
+                                    <li>Save changes</li>
+                                </ol>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary mark-complete-btn" data-recommendation="email-bio">
+                                    <i class="fas fa-check"></i>
+                                    Mark as Complete
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    View Guide
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-card priority">
+                        <div class="card-header">
+                            <div class="recommendation-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="recommendation-info">
+                                <h3 class="recommendation-title">Remove Phone Number from Posts</h3>
+                                <div class="recommendation-meta">
+                                    <span class="impact-badge high">High Impact</span>
+                                    <span class="difficulty medium">Medium Fix</span>
+                                    <span class="time-estimate">5 minutes</span>
+                                </div>
+                            </div>
+                            <div class="recommendation-score">
+                                <span class="score-increase">+20</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <p class="recommendation-description">
+                                A phone number was detected in your recent posts. This could lead to unwanted calls, 
+                                SMS spam, and potential privacy breaches.
+                            </p>
+                            <div class="affected-content">
+                                <h4>Found in:</h4>
+                                <div class="content-item">
+                                    <i class="fas fa-quote-left"></i>
+                                    "Call me at (555) 123-4567 for more info"
+                                    <span class="content-location">Post from March 10</span>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary mark-complete-btn" data-recommendation="phone-posts">
+                                    <i class="fas fa-check"></i>
+                                    Mark as Complete
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-edit"></i>
+                                    Edit Post
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Recommendations -->
+        <section class="all-recommendations-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">All Recommendations</h2>
+                    <div class="filter-controls">
+                        <div class="filter-group">
+                            <label for="impactFilter">Impact:</label>
+                            <select id="impactFilter" class="filter-select">
+                                <option value="all">All Levels</option>
+                                <option value="high">High Impact</option>
+                                <option value="medium">Medium Impact</option>
+                                <option value="low">Low Impact</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="statusFilter">Status:</label>
+                            <select id="statusFilter" class="filter-select">
+                                <option value="all">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="categoryFilter">Category:</label>
+                            <select id="categoryFilter" class="filter-select">
+                                <option value="all">All Categories</option>
+                                <option value="personal-info">Personal Info</option>
+                                <option value="privacy-settings">Privacy Settings</option>
+                                <option value="content-sharing">Content Sharing</option>
+                                <option value="security">Security</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendations-list" id="recommendationsList">
+                    <!-- High Impact Recommendations -->
+                    <div class="recommendation-item" data-impact="high" data-status="pending" data-category="privacy-settings">
+                        <div class="item-header">
+                            <div class="item-icon">
+                                <i class="fas fa-user-lock"></i>
+                            </div>
+                            <div class="item-info">
+                                <h4 class="item-title">Make Profile Private</h4>
+                                <div class="item-meta">
+                                    <span class="impact-badge high">High Impact</span>
+                                    <span class="category-tag">Privacy Settings</span>
+                                </div>
+                            </div>
+                            <div class="item-score">+12</div>
+                            <button class="item-toggle">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="item-content">
+                            <p>Switch your profile to private mode to control who can see your posts and personal information.</p>
+                            <div class="item-actions">
+                                <button class="btn btn-sm btn-primary mark-complete-btn">Complete</button>
+                                <button class="btn btn-sm btn-outline">Guide</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-item" data-impact="medium" data-status="pending" data-category="content-sharing">
+                        <div class="item-header">
+                            <div class="item-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="item-info">
+                                <h4 class="item-title">Disable Location Tagging</h4>
+                                <div class="item-meta">
+                                    <span class="impact-badge medium">Medium Impact</span>
+                                    <span class="category-tag">Content Sharing</span>
+                                </div>
+                            </div>
+                            <div class="item-score">+8</div>
+                            <button class="item-toggle">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="item-content">
+                            <p>Turn off automatic location tagging to prevent revealing your daily patterns and whereabouts.</p>
+                            <div class="item-actions">
+                                <button class="btn btn-sm btn-primary mark-complete-btn">Complete</button>
+                                <button class="btn btn-sm btn-outline">Guide</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-item" data-impact="medium" data-status="pending" data-category="security">
+                        <div class="item-header">
+                            <div class="item-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="item-info">
+                                <h4 class="item-title">Enable Two-Factor Authentication</h4>
+                                <div class="item-meta">
+                                    <span class="impact-badge medium">Medium Impact</span>
+                                    <span class="category-tag">Security</span>
+                                </div>
+                            </div>
+                            <div class="item-score">+10</div>
+                            <button class="item-toggle">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="item-content">
+                            <p>Add an extra layer of security to your account with two-factor authentication.</p>
+                            <div class="item-actions">
+                                <button class="btn btn-sm btn-primary mark-complete-btn">Complete</button>
+                                <button class="btn btn-sm btn-outline">Guide</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-item completed" data-impact="low" data-status="completed" data-category="personal-info">
+                        <div class="item-header">
+                            <div class="item-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="item-info">
+                                <h4 class="item-title">Review Tagged Photos</h4>
+                                <div class="item-meta">
+                                    <span class="impact-badge low">Low Impact</span>
+                                    <span class="category-tag">Personal Info</span>
+                                    <span class="status-badge completed">Completed</span>
+                                </div>
+                            </div>
+                            <div class="item-score">+3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy Tips -->
+        <section class="tips-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-lightbulb"></i>
+                        Privacy Tips
+                    </h2>
+                </div>
+
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-eye-slash"></i>
+                        </div>
+                        <h4 class="tip-title">Think Before You Share</h4>
+                        <p class="tip-description">
+                            Always consider if the information you're sharing could be used against you in the future.
+                        </p>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="tip-title">Review Your Audience</h4>
+                        <p class="tip-description">
+                            Regularly check who can see your posts and adjust your audience settings accordingly.
+                        </p>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4 class="tip-title">Regular Privacy Checkups</h4>
+                        <p class="tip-description">
+                            Schedule monthly reviews of your privacy settings and recent posts for potential risks.
+                        </p>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4 class="tip-title">Google Yourself</h4>
+                        <p class="tip-description">
+                            Search for your name online to see what information about you is publicly available.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Tracking -->
+        <section class="progress-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Your Progress</h2>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Privacy Improvement Journey</h3>
+                        <div class="progress-stats">
+                            <span class="current-score">Current Score: <strong>73/100</strong></span>
+                            <span class="potential-score">Potential Score: <strong>100/100</strong></span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div class="progress-current" style="width: 73%"></div>
+                            <div class="progress-potential" style="width: 100%"></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span class="label-current">Current</span>
+                            <span class="label-potential">Potential</span>
+                        </div>
+                    </div>
+                    <div class="progress-actions">
+                        <button class="btn btn-primary" id="implementAllBtn">
+                            <i class="fas fa-rocket"></i>
+                            Implement All Recommendations
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading recommendations...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/recommendations.js"></script>
+</body>
+</html>

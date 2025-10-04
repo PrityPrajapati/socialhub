@@ -1,0 +1,22 @@
+{
+  "name": "socialhub",
+  "version": "1.0.0",
+  "description": "A professional web application to analyze privacy risks in social media content",
+  "main": "index.html",
+  "scripts": {
+    "start": "firebase serve",
+    "build": "echo 'No build process needed for static files'",
+    "deploy": "firebase deploy"
+  },
+  "keywords": ["privacy", "social-media", "analyzer", "security"],
+  "author": "SocialHub Team",
+  "license": "MIT",
+  "dependencies": {
+    "firebase": "^10.5.0",
+    "chart.js": "^4.4.0",
+    "jspdf": "^2.5.1"
+  },
+  "devDependencies": {
+    "firebase-tools": "^12.7.0"
+  }
+}

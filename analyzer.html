@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Analyzer - SocialHub</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/analyzer.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>SocialHub</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="analyzer.html" class="nav-link active">Analyzer</a>
+                <a href="recommendations.html" class="nav-link">Recommendations</a>
+                <a href="about.html" class="nav-link">About</a>
+                <div class="user-menu">
+                    <button class="user-avatar" id="userMenuToggle">
+                        <img src="https://via.placeholder.com/40x40" alt="User Avatar" id="userAvatar">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" class="dropdown-item" id="signOutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Sign Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="analyzer-main">
+        <!-- Header Section -->
+        <section class="analyzer-header">
+            <div class="container">
+                <div class="header-content">
+                    <h1 class="page-title">Privacy Analyzer</h1>
+                    <p class="page-subtitle">Upload your social media content or paste text to analyze privacy risks</p>
+                </div>
+                <div class="analysis-progress" id="analysisProgress">
+                    <div class="progress-steps">
+                        <div class="step active" data-step="1">
+                            <div class="step-number">1</div>
+                            <div class="step-label">Input Data</div>
+                        </div>
+                        <div class="step" data-step="2">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Analysis</div>
+                        </div>
+                        <div class="step" data-step="3">
+                            <div class="step-number">3</div>
+                            <div class="step-label">Results</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Input Section -->
+        <section class="input-section" id="inputSection">
+            <div class="container">
+                <div class="input-methods">
+                    <!-- Text Input Tab -->
+                    <div class="input-method active" id="textInputMethod">
+                        <div class="method-header">
+                            <div class="method-tabs">
+                                <button class="tab-btn active" data-tab="text">
+                                    <i class="fas fa-keyboard"></i>
+                                    Text Input
+                                </button>
+                                <button class="tab-btn" data-tab="file">
+                                    <i class="fas fa-file-upload"></i>
+                                    File Upload
+                                </button>
+                                <button class="tab-btn" data-tab="url">
+                                    <i class="fas fa-link"></i>
+                                    Profile URL
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Text Input Content -->
+                        <div class="tab-content active" id="textTab">
+                            <div class="text-input-area">
+                                <label for="contentInput" class="input-label">
+                                    Paste your social media content here
+                                </label>
+                                <textarea 
+                                    id="contentInput" 
+                                    class="content-textarea" 
+                                    placeholder="Paste your posts, bio, comments, or any social media content you want to analyze for privacy risks..."
+                                    rows="12"
+                                ></textarea>
+                                <div class="input-info">
+                                    <div class="char-count">
+                                        <span id="charCount">0</span> / 10,000 characters
+                                    </div>
+                                    <div class="input-tips">
+                                        <i class="fas fa-info-circle"></i>
+                                        Tip: Include posts, bio, comments, and profile information for comprehensive analysis
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File Upload Content -->
+                        <div class="tab-content" id="fileTab">
+                            <div class="file-upload-area">
+                                <div class="upload-zone" id="uploadZone">
+                                    <div class="upload-icon">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                    </div>
+                                    <div class="upload-text">
+                                        <h3>Drag & drop files here</h3>
+                                        <p>or <button class="upload-btn" id="browseBtn">browse files</button></p>
+                                    </div>
+                                    <div class="upload-info">
+                                        Supported formats: TXT, JSON, CSV (Max 5MB)
+                                    </div>
+                                    <input type="file" id="fileInput" accept=".txt,.json,.csv" multiple hidden>
+                                </div>
+                                
+                                <div class="uploaded-files" id="uploadedFiles">
+                                    <!-- Uploaded files will appear here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- URL Input Content -->
+                        <div class="tab-content" id="urlTab">
+                            <div class="url-input-area">
+                                <label for="profileUrl" class="input-label">
+                                    Social Media Profile URL
+                                </label>
+                                <div class="url-input-group">
+                                    <input 
+                                        type="url" 
+                                        id="profileUrl" 
+                                        class="url-input" 
+                                        placeholder="https://twitter.com/username or https://instagram.com/username"
+                                    >
+                                    <button class="btn btn-secondary" id="fetchProfileBtn">
+                                        <i class="fas fa-download"></i>
+                                        Fetch
+                                    </button>
+                                </div>
+                                <div class="url-info">
+                                    <i class="fas fa-info-circle"></i>
+                                    Note: We'll only analyze publicly available information. Private profiles cannot be accessed.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Options -->
+                <div class="analysis-options">
+                    <h3 class="options-title">Analysis Options</h3>
+                    <div class="options-grid">
+                        <label class="option-item">
+                            <input type="checkbox" id="detectEmails" checked>
+                            <span class="option-label">
+                                <i class="fas fa-envelope"></i>
+                                Email Addresses
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" id="detectPhones" checked>
+                            <span class="option-label">
+                                <i class="fas fa-phone"></i>
+                                Phone Numbers
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" id="detectAddresses" checked>
+                            <span class="option-label">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Addresses
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" id="detectDates" checked>
+                            <span class="option-label">
+                                <i class="fas fa-calendar"></i>
+                                Dates of Birth
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" id="detectSSN" checked>
+                            <span class="option-label">
+                                <i class="fas fa-id-card"></i>
+                                SSN/ID Numbers
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" id="detectFinancial" checked>
+                            <span class="option-label">
+                                <i class="fas fa-credit-card"></i>
+                                Financial Info
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-primary btn-large" id="analyzeBtn">
+                        <i class="fas fa-search"></i>
+                        Analyze Privacy Risks
+                    </button>
+                    <button class="btn btn-secondary" id="clearBtn">
+                        <i class="fas fa-trash"></i>
+                        Clear All
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section class="analysis-section hidden" id="analysisSection">
+            <div class="container">
+                <div class="analysis-status">
+                    <div class="status-icon">
+                        <i class="fas fa-cog fa-spin"></i>
+                    </div>
+                    <div class="status-content">
+                        <h3 class="status-title">Analyzing Your Content...</h3>
+                        <p class="status-description" id="analysisStatus">Initializing privacy analysis...</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-percentage" id="progressPercentage">0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sample Data Section -->
+        <section class="sample-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Try with Sample Data</h2>
+                    <p class="section-description">Test the analyzer with pre-made examples</p>
+                </div>
+                
+                <div class="sample-cards">
+                    <div class="sample-card" data-sample="social-post">
+                        <div class="sample-icon">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <h4 class="sample-title">Social Media Post</h4>
+                        <p class="sample-description">Example post with various privacy risks</p>
+                        <button class="btn btn-outline sample-btn">Load Sample</button>
+                    </div>
+                    
+                    <div class="sample-card" data-sample="profile-bio">
+                        <div class="sample-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4 class="sample-title">Profile Bio</h4>
+                        <p class="sample-description">Bio with contact information</p>
+                        <button class="btn btn-outline sample-btn">Load Sample</button>
+                    </div>
+                    
+                    <div class="sample-card" data-sample="mixed-content">
+                        <div class="sample-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h4 class="sample-title">Mixed Content</h4>
+                        <p class="sample-description">Multiple posts and comments</p>
+                        <button class="btn btn-outline sample-btn">Load Sample</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing your content...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/privacy-engine.js"></script>
+    <script src="js/analyzer.js"></script>
+</body>
+</html>

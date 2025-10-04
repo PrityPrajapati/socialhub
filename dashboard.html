@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SocialHub</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>SocialHub</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="analyzer.html" class="nav-link">Analyzer</a>
+                <a href="recommendations.html" class="nav-link">Recommendations</a>
+                <a href="about.html" class="nav-link">About</a>
+                <div class="user-menu">
+                    <button class="user-avatar" id="userMenuToggle">
+                        <img src="https://via.placeholder.com/40x40" alt="User Avatar" id="userAvatar">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <img src="https://via.placeholder.com/50x50" alt="User Avatar">
+                            <div>
+                                <div class="user-name" id="userName">Loading...</div>
+                                <div class="user-email" id="userEmail">Loading...</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            Profile Settings
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            Preferences
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="signOutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Sign Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="container">
+                <div class="welcome-content">
+                    <h1 class="welcome-title">Welcome back, <span id="welcomeUserName">User</span>!</h1>
+                    <p class="welcome-subtitle">Here's your privacy overview and recent activity</p>
+                </div>
+                <div class="quick-actions">
+                    <a href="analyzer.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        New Analysis
+                    </a>
+                    <button class="btn btn-secondary" id="exportReportBtn">
+                        <i class="fas fa-download"></i>
+                        Export Report
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Overview -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="overallScore">--</div>
+                            <div class="stat-label">Overall Privacy Score</div>
+                            <div class="stat-change positive" id="scoreChange">
+                                <i class="fas fa-arrow-up"></i>
+                                +5 from last week
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="totalAnalyses">--</div>
+                            <div class="stat-label">Total Analyses</div>
+                            <div class="stat-change neutral" id="analysesChange">
+                                <i class="fas fa-equals"></i>
+                                This month
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="activeRisks">--</div>
+                            <div class="stat-label">Active Risks</div>
+                            <div class="stat-change negative" id="risksChange">
+                                <i class="fas fa-arrow-down"></i>
+                                -2 resolved
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="recommendationsFollowed">--</div>
+                            <div class="stat-label">Recommendations Followed</div>
+                            <div class="stat-change positive" id="recommendationsChange">
+                                <i class="fas fa-arrow-up"></i>
+                                +3 this week
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="container">
+                <div class="charts-grid">
+                    <!-- Privacy Score Trend -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Privacy Score Trend</h3>
+                            <div class="chart-controls">
+                                <select id="scoreTimeRange" class="chart-select">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30" selected>Last 30 days</option>
+                                    <option value="90">Last 3 months</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="scoreChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Risk Distribution -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Risk Distribution</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="activity-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Activity</h2>
+                    <a href="#" class="view-all-link">View All</a>
+                </div>
+                
+                <div class="activity-list" id="activityList">
+                    <!-- Activity items will be populated by JavaScript -->
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Privacy analysis completed</div>
+                            <div class="activity-description">Analyzed 15 social media posts</div>
+                            <div class="activity-meta">
+                                <span class="activity-time">2 hours ago</span>
+                                <span class="activity-score">Score: 78/100</span>
+                            </div>
+                        </div>
+                        <div class="activity-actions">
+                            <button class="btn btn-sm btn-outline">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Insights -->
+        <section class="insights-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Quick Insights</h2>
+                </div>
+                
+                <div class="insights-grid">
+                    <div class="insight-card high-risk">
+                        <div class="insight-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span class="insight-badge">High Risk</span>
+                        </div>
+                        <h4 class="insight-title">Email Address Exposed</h4>
+                        <p class="insight-description">
+                            Your email address is visible in 3 recent posts. Consider removing it to reduce spam risk.
+                        </p>
+                        <a href="recommendations.html" class="insight-action">
+                            Fix Now <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="insight-card medium-risk">
+                        <div class="insight-header">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span class="insight-badge">Medium Risk</span>
+                        </div>
+                        <h4 class="insight-title">Location Tags Enabled</h4>
+                        <p class="insight-description">
+                            Location tagging is enabled on your posts. This could reveal your daily patterns.
+                        </p>
+                        <a href="recommendations.html" class="insight-action">
+                            Review Settings <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="insight-card low-risk">
+                        <div class="insight-header">
+                            <i class="fas fa-user-friends"></i>
+                            <span class="insight-badge">Low Risk</span>
+                        </div>
+                        <h4 class="insight-title">Profile Visibility</h4>
+                        <p class="insight-description">
+                            Your profile is partially public. Consider reviewing your privacy settings.
+                        </p>
+                        <a href="recommendations.html" class="insight-action">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading dashboard...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
